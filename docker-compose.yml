@@ -1,0 +1,12 @@
+version: "3"
+
+services:
+  subdomains-app:
+    build: .
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 3000:3000
+    environment:
+      - MAIN_DOMAIN=test.com
+      - SERVICE_NAME=testservice

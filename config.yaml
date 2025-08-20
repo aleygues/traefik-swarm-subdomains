@@ -1,0 +1,16 @@
+http:
+  routers:
+    foxalouadmin-dynamic:
+      service: foxalouadmin@docker
+      rule: Host()
+      entrypoints:
+        - https
+      tls:
+        certresolver: le
+    foxalouweb-dynamic:
+      service: foxalouweb@docker
+      rule: Host()
+      entrypoints:
+        - https
+      tls:
+        certresolver: le
