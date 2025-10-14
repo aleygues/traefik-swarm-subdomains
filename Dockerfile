@@ -1,12 +1,12 @@
-FROM node:18-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
-# fetch deps
-RUN apk add --update docker openrc
 COPY package.json package.json
 RUN yarn
 
 COPY ./src ./src
+COPY tsconfig.json tsconfig.json
+RUN yarn build
 
-CMD node ./src/index.js
+CMD yarn start

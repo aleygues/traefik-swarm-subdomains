@@ -1,0 +1,15 @@
+version: "3"
+
+services:
+  subdomains:
+    build: .
+     # entrypoint: sh # for dev only
+     # command: -c "yarn dev" # for dev only
+    ports:
+      - 3000:3000
+    environment:
+      CONFIG_FILE: /app/config/config.yaml
+      MAX_RULES_PER_ROUTER: 5
+    volumes:
+      - ./config:/app/config
+      # - ./src:/app/src # for dev only

@@ -1,15 +1,15 @@
 http:
   routers:
-    foxalouadmin-dynamic:
-      service: foxalouadmin@docker
+    myfirstrouter:
+      service: firstapp@docker
       rule: Host()
       entrypoints:
         - https
       tls:
         certresolver: le
-    foxalouweb-dynamic:
-      service: foxalouweb@docker
-      rule: Host()
+    mysecondrouter:
+      service: secondapp@docker
+      rule: Host(`test.leg.fr`)
       entrypoints:
         - https
       tls:

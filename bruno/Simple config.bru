@@ -1,0 +1,27 @@
+meta {
+  name: Simple config
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{api}}/routers
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "routers": {
+      "myfirstrouter": [
+        "test.aleygues.fr",
+        "test2.aleygues.fr",
+        "test3.aleygues.fr"
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
